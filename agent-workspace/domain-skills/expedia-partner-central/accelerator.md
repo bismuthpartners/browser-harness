@@ -28,3 +28,10 @@ property (`htid`). See also `.agents/skills/expedia-publishing` (room types / Gu
 - The report page's lifetime metrics (Spend to date / GBV / Revenue / nights) accumulate over the accelerator's WHOLE life, across operator changes and % edits — do not read them as current-config or current-operator production.
 - Advanced settings allow per-day-of-week % (each day its own select + checkbox to exclude) and rate-plan scoping (Standalone / Package). Stay-date window + optional blockout dates + "No end date".
 - "Stay dates" header on the report = current config's window, not the metrics' window.
+
+## Editing an accelerator (field-tested 2026-06)
+
+- Day checkboxes in the advanced dialog: plain `input[type=checkbox]` in DOM order Mon…Sun then rate plans — `.click()` toggles React state correctly. Per-day `<select>`s follow the same order; an unchecked day's select greys out.
+- **Two-step commit**: the dialog's "Save" only stages (main-page card bullets update); you must then click the main page's **Update** button. Success = redirect to the list page with an "Accelerator updated successfully" banner.
+- **Editing resets the config's check-in start date to the edit day** (new change-history row with start = today). Harmless for an already-running accelerator, but expect it in the CSV.
+- Verify edits via the change-history CSV download, not the UI summary — it's the audit log.
